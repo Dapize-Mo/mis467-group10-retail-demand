@@ -1,0 +1,12 @@
+.env
+.env.*
+.aws/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+data/
+outputs/
+spark-warehouse/
+*.csv
+*.parquet
+*.zip
