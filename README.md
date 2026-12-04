@@ -4,10 +4,15 @@ Forecast daily retail unit sales by store and department using historical M5 dat
 
 ## Technical checkpoint · December 4
 
-- [ ] Acquire the M5 sales and calendar files and record the source.
-- [ ] Diagram the five connected components and the data flow.
-- [ ] Run PySpark on a real sample, check row counts and calendar-join coverage, and write Parquet.
-- [ ] Capture evidence of the run and summarize the remaining work.
+The [checkpoint branch](https://github.com/Dapize-Mo/mis467-group10-retail-demand/tree/checkpoint-starter) holds the verified notebook, architecture, and Spark/S3 evidence. The team is preparing the PDF for Brightspace.
+
+## Final implementation status
+
+- [x] Verify full-history local Spark aggregation for the six pilot series. It produced 11,646 daily totals and preserved 9,312,215 units.
+- [x] Independently check the prior-week validation baseline. MAE was 90.92 units and RMSE was 134.01 units.
+- [ ] Export curated results, publish them to S3, and run the Glue Catalog/Athena queries.
+- [ ] Train and evaluate Spark MLlib against the baseline using identical holdout rows. The [forecast export verifier](https://github.com/Dapize-Mo/mis467-group10-retail-demand/tree/forecast-validation) checks output coverage and metrics.
+- [ ] Publish a forecast to DynamoDB and verify the lookup against the model output.
 
 ## Proposed architecture
 
