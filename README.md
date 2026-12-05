@@ -17,9 +17,9 @@ The original checkpoint PDF was submitted at 5:07 p.m. Eastern. A revision with 
 
 | Dates | Owners and deliverables |
 | --- | --- |
-| Dec 5–6 | Oladapo exports daily sales to S3. Alex registers and queries the Athena table. Report lead drafts dataset, 5 Vs, and design considerations. |
-| Dec 7–8 | Oladapo trains and evaluates MLlib. Alex sets up the DynamoDB lookup when forecast output is available. Report lead creates charts and drafts business insights. |
-| Dec 9 | Alex compares DynamoDB values with Spark output. Oladapo and Alex verify reproducibility and cleanup. Report lead assembles the draft. |
+| Dec 5–6 | Oladapo exports daily sales to S3. Alex registers and queries the Athena table. Sara drafts dataset, 5 Vs, and design considerations. |
+| Dec 7–8 | Oladapo trains and evaluates MLlib. Alex sets up the DynamoDB lookup when forecast output is available. Sara creates charts and drafts business insights. |
+| Dec 9 | Alex compares DynamoDB values with Spark output. Oladapo and Alex verify reproducibility and cleanup. Sara assembles the draft. |
 | Dec 10 | All three finish the report and record the presentation. |
 | Dec 11 | Team reviews and submits by 11:59 p.m. Eastern. |
 
