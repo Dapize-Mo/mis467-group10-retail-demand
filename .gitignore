@@ -10,3 +10,5 @@ spark-warehouse/
 *.csv
 *.parquet
 *.zip
+
+.runtime/
