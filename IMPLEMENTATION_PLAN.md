@@ -30,7 +30,7 @@ Proceed in parallel with Athena catalog/table setup, weekday and store-departmen
 
 ### Sarah
 
-The current project plan identifies Dapo and Alex as the team and does not identify Sarah as a required member. Confirm Sarah’s formal role before assigning deliverables or claiming a contribution. This plan can be shared with Sarah for review; no Drive sharing change is made.
+Dapo confirms Sarah agreed to her emailed tasks and has started work. Her specific tasks should be reconciled with the email for the final contribution record.
 
 ## Forecast design and cutoffs
 
@@ -63,8 +63,8 @@ Do not commit raw M5 files, forecast CSVs, downloaded runtimes, scratch, or cred
 
 ## Remaining
 
-1. Hand the verified held-out forecast export to Alex.
+1. The verified forecast export and handoff notes are in handoff/ on this branch.
 2. Alex completes Athena analysis/charts in parallel and DynamoDB lookup after forecast handoff.
 3. Complete the final report, architecture diagram, runnable source/SQL/instructions, five-component evidence, cleanup confirmation, contributions, and 10-12 minute team recording.
 
-This document is maintained for Dapo and Alex and is suitable for Dapo to share with Sarah later. Confirm Sarah’s official role before assigning work or recording contributions.
+Sarah has started her agreed work; confirm details for the final contribution record.
