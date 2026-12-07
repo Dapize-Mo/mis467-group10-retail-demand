@@ -22,7 +22,7 @@ TEST_ISSUES = tuple(date.fromisoformat(x) for x in
 NUMERIC = (
     "horizon_day", "lag_0", "lag_7", "lag_14", "lag_28",
     "mean_7", "mean_14", "mean_28", "stddev_7",
-    "target_weekday", "target_month", "target_snap", "target_has_event",
+    "baseline_units", "target_weekday", "target_month", "target_snap", "target_has_event",
 )
 
 
