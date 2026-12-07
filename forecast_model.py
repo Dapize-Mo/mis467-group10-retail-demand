@@ -81,7 +81,8 @@ def build_examples(spark, sales_path, calendar_path):
         .withColumn("mean_28", F.avg("units").over(window.rowsBetween(-27, 0)))
         .withColumn("stddev_7", F.stddev_pop("units").over(window.rowsBetween(-6, 0)))
     )
-    horizon = spark.createDataFrame([(n,) for n in range(1, 8)], ["horizon_day"])
+    horizon = (spark.createDataFrame([(n,) for n in range(1, 8)], ["horizon_day"])
+        .select(F.col("horizon_day").cast("int").alias("horizon_day")))
     issues = (daily
         .filter((F.dayofweek("date") == 1) & F.col("lag_28").isNotNull())
         .withColumnRenamed("date", "forecast_date")
@@ -221,6 +222,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-
