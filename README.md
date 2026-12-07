@@ -1,46 +1,58 @@
-# MIS 46700 Group 10 - Retail Demand Forecasting
+# MIS 467 Group 10 — Retail Demand Forecasting
 
-Forecast daily retail units for FOODS_1, FOODS_2, and FOODS_3 at CA_1 and TX_1 using M5 sales and calendar data.
+This README is the team's main status and next-steps page. The project uses M5 data to forecast daily FOODS sales for three departments at CA_1 and TX_1.
 
-## Status - December 7, 2026
+## Team status and branches
 
-- The Spark MLlib pipeline is on branch `forecast-model-implementation`; commits `3f78e10`, `582e162`, and `515d719` add the pipeline, fix horizon typing, and add known prior-week units as a model feature.
-- M5 inputs are in local `data/raw/`; Java 17 and Spark scratch are in `.runtime/`. Source data, runtime, and generated outputs are ignored by Git. Do not commit them.
-- The first MLlib candidate underperformed the prior-week baseline. After adding known prior-week units as a feature, the tuned validation run exported 168 paired rows and passed `verify_forecast_export.py`: baseline MAE/RMSE = **90.92/134.01** units; tuned MLlib = **84.30/121.14** units (7.3% lower MAE and 9.6% lower RMSE).
-- These are validation metrics only. Improvement is uneven: model MAE is worse at horizon 5 (85.63 vs 76.50) and horizon 7 (127.69 vs 99.29). The held-out test export passed verification with 168 rows: baseline MAE/RMSE 103.68/156.36; MLlib 98.16/148.48 units.
-- Spark logged a Windows child-process cleanup warning after one export; the CSV passed its independent verifier.
+| Person | Work | Status | Branch |
+| --- | --- | --- | --- |
+| Dapo | Spark preparation, forecasting, validation, test, and forecast handoff | Complete; review the combined final report and join the recording | `main` (completed work) |
+| Alex | Curated sales to S3, Glue/Athena tables and queries, DynamoDB forecast lookup and comparison | Remaining; check existing evidence and continue | `alex-athena-dynamodb` |
+| Sara | 5 Vs, design considerations, charts, business insights, and final report assembly | Started; Dapo also requested a dataset-section draft | `sara-report-insights` |
 
-## Team split
+Alex and Sara can work in parallel on their branches. Commit and push progress there; open a pull request when each portion is ready for team review. Their unfinished branches are not merged into `main`.
 
-- **Dapo:** PySpark/Spark MLlib pipeline, validation tuning, final test run after model/features are frozen, export and quality evidence.
-- **Alex:** Athena tables/queries and charts using verified daily sales (can proceed in parallel); DynamoDB lookup and batch-vs-lookup check after selected forecasts are available.
-- **Sara:** 5 Vs, design considerations, charts, business insights, and final report assembly. Dapo also requested a dataset-section draft.
-
-## Run the forecast
-
-Run from the checkout root in PowerShell using the MIS 467 course Python environment, PySpark 4.3.0 and Java 17. Set the scratch paths to a local short path if Spark launcher temp-file creation fails on Windows.
-
-```powershell
-$repo = (Get-Location).Path
-$env:JAVA_HOME = Join-Path $repo '.runtime/jdk-17.0.21.1+2-jre'
-$env:PATH = "$env:JAVA_HOME/bin;$env:PATH"
-$sparkScratch = Join-Path $repo '.runtime/spark-local'
-New-Item -ItemType Directory -Force -Path $sparkScratch | Out-Null
-$env:TEMP = $sparkScratch; $env:TMP = $sparkScratch; $env:SPARK_LOCAL_DIRS = $sparkScratch
-& 'C:/Users/dolan/Code/school/Fall-2026/MIS-46700/.venv/Scripts/python.exe' .\forecast_model.py --sales .\data\raw\sales_train_evaluation.csv --calendar .\data\raw\calendar.csv --output-dir .\outputs\forecast
-& 'C:/Users/dolan/Code/school/Fall-2026/MIS-46700/.venv/Scripts/python.exe' .\verify_forecast_export.py .\outputs\forecast\validation.csv --split validation
+```bash
+git fetch origin
+git switch alex-athena-dynamodb   # Alex
+# Or: git switch sara-report-insights   # Sara
 ```
 
-## Chronological splits
+## Project components
 
-- **Validation:** issue dates 2016-03-27, 2016-04-03, 2016-04-10, 2016-04-17. Fit preprocessing/model on examples with both forecast and target dates before 2016-03-27.
-- **Test:** issue dates 2016-04-24, 2016-05-01, 2016-05-08, 2016-05-15. After tuning and freezing features/model, refit on eligible examples before 2016-04-24 and score once with `--include-test`; verify `outputs/forecast/test.csv --split test`.
-- Each split has six store-department series × four issue dates × seven horizons = 168 rows. Do not use test results for tuning or report metrics before the export passes the verifier.
+- **M5 data and Spark:** pilot and forecasting pipeline completed; see [checkpoint evidence](CHECKPOINT_EVIDENCE.md). Raw inputs are local and excluded from Git.
+- **S3 and Athena:** a temporary S3 upload/download was checked at checkpoint. Curated export, catalog and Athena queries remain to be completed and evidenced.
+- **Forecasting:** Spark MLlib and a prior-week baseline were evaluated on 168 validation and 168 held-out test forecasts.
+- **DynamoDB:** load a selected seven-day forecast and compare the lookup with the batch output; work remains.
+- **Report and presentation:** Sara assembles the report using team sections and results. All three review and record over Zoom, tentatively December 9, with December 11 as a fallback; time is undecided.
 
-## Remaining work
+## Forecast results and handoff
 
-1. Hand the verified held-out forecast export to Alex.
-2. Alex completes Athena queries/charts and the DynamoDB lookup after forecast handoff.
-3. Finish report, diagram, reproducible SQL/code, verified component evidence, AWS cleanup notes, contributions, and the 10-12 minute team recording.
+| Split | Prior-week MAE / RMSE | MLlib MAE / RMSE |
+| --- | --- | --- |
+| Validation | 90.92 / 134.01 | 84.30 / 121.14 |
+| Held-out test | 103.68 / 156.36 | 98.16 / 148.48 |
 
-Keep credentials outside Git. Before AWS work, confirm permitted services/region, permissions, budget controls, expected cost, and cleanup.
+Units are daily sales. Validation improvement varied: model MAE was worse at horizons 5 and 7. The test export passed the independent verifier. These are historical evaluation forecasts, not current predictions. M5 sales do not establish inventory or actual stockouts.
+
+- [Verified test CSV](handoff/forecast_test.csv) and [handoff, report draft and speaking notes](handoff/FORECAST_HANDOFF.md).
+- [Forecast validation instructions](FORECAST_VALIDATION.md), [implementation details](IMPLEMENTATION_PLAN.md), and [checkpoint evidence](CHECKPOINT_EVIDENCE.md). This README takes precedence for current status.
+- Original checkpoint submitted December 4 and revised with the updated roster. The [checkpoint branch](https://github.com/Dapize-Mo/mis467-group10-retail-demand/tree/checkpoint-starter) contains checkpoint materials.
+
+## Next steps
+
+1. **Alex:** use `alex-athena-dynamodb` to complete the curated data/Athena workflow, load the handoff forecast into DynamoDB, verify lookup values against the CSV, and record evidence and cleanup.
+2. **Sara:** use `sara-report-insights` for agreed report sections, charts, insights and assembly. Confirm the requested dataset section and integrate team evidence.
+3. **All:** review the architecture diagram, reproducible code and SQL, component evidence, contributions and AWS cleanup; finalize the report and presentation, then review the submission.
+
+The final package calls for a 7–10 page report, architecture diagram, reproducible code/SQL and evidence, and a 10–12 minute recording. Confirm the current course instructions and deadline before submission.
+
+## Reproduce the forecast
+
+Use the course Python environment, PySpark and Java 17. Place M5 `sales_train_evaluation.csv` and `calendar.csv` under `data/raw/` and set `JAVA_HOME` and Spark scratch paths for your machine. See [implementation details](IMPLEMENTATION_PLAN.md) for a Windows example. Verify the shared test export with:
+
+```bash
+python verify_forecast_export.py handoff/forecast_test.csv --split test
+```
+
+Keep credentials, raw data, runtimes and generated output out of Git. Before AWS work, confirm course-approved services and region, permissions, cost controls and cleanup.
