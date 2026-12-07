@@ -14,7 +14,7 @@ Forecast daily retail units for FOODS_1, FOODS_2, and FOODS_3 at CA_1 and TX_1 u
 
 - **Dapo:** PySpark/Spark MLlib pipeline, validation tuning, final test run after model/features are frozen, export and quality evidence.
 - **Alex:** Athena tables/queries and charts using verified daily sales (can proceed in parallel); DynamoDB lookup and batch-vs-lookup check after selected forecasts are available.
-- **Sarah:** Dapo confirms she agreed to her emailed tasks and has started work; reconcile the specific tasks with the email for the final contribution record.
+- **Sara:** 5 Vs, design considerations, charts, business insights, and final report assembly. Dapo also requested a dataset-section draft.
 
 ## Run the forecast
 

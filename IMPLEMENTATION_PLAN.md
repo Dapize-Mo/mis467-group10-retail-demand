@@ -28,9 +28,9 @@ Own data filtering/reshape, Spark MLlib implementation, validation-only tuning, 
 
 Proceed in parallel with Athena catalog/table setup, weekday and store-department analysis, and charts using verified daily sales. After receiving the selected forecast export, build the DynamoDB latest-seven-day lookup, compare returned values with batch output, and document its update/rerun check.
 
-### Sarah
+### Sara
 
-Dapo confirms Sarah agreed to her emailed tasks and has started work. Her specific tasks should be reconciled with the email for the final contribution record.
+Sara agreed to the 5 Vs, design considerations, charts, business insights, and final report assembly. Dapo also requested a dataset-section draft. She has started work.
 
 ## Forecast design and cutoffs
 
@@ -67,4 +67,4 @@ Do not commit raw M5 files, forecast CSVs, downloaded runtimes, scratch, or cred
 2. Alex completes Athena analysis/charts in parallel and DynamoDB lookup after forecast handoff.
 3. Complete the final report, architecture diagram, runnable source/SQL/instructions, five-component evidence, cleanup confirmation, contributions, and 10-12 minute team recording.
 
-Sarah has started her agreed work; confirm details for the final contribution record.
+Recording is tentatively planned over Zoom on December 9, with December 11 as a fallback; time is undecided.
