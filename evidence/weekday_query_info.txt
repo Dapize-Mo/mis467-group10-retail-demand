@@ -1,0 +1,29 @@
+Athena weekday analysis - evidence notes (Alex, MIS 467 Group 10)
+
+Region: us-east-1
+Database: retail_demand
+Table: retail_demand.daily_sales
+Source: s3://mis467-g10-alex-57496317/curated/daily_sales/daily_sales.parquet
+
+Count check
+  Query: SELECT COUNT(*) AS n_rows, SUM(units_sold) AS total_units FROM retail_demand.daily_sales;
+  Result: 11646 rows, 9312215 total units
+  Matches handoff manifest: yes (11,646 rows)
+
+Weekday analysis
+  Query file: sql/athena_queries.sql (section 4)
+  Query ID: 6b308f34-6644-4bb9-b78f-c87e7cf86916
+  Result rows: 42 (six store-department series x seven ISO weekdays)
+  Data scanned: 56.26 KB
+  Output: handoff/athena_weekday_sales.csv
+
+Status: Athena table and weekday query verified. Weekday peaks not yet compared to forecast validation notes.
+
+DynamoDB lookup
+  Table: retail_forecast_lookup (us-east-1, partition key store_dept)
+  Source: handoff/forecast_latest.jsonl (6 records, 7 predictions each)
+  Key checked: CA_1#FOODS_1, forecast_date 2016-05-15
+  matched_days: 7
+  missing_key_returns_empty: true
+  Output: evidence/lookup_check.json
+  Label: verified_historical_replay (historical replay, not a current forecast)

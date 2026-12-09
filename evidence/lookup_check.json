@@ -1,0 +1,8 @@
+{
+  "key_checked": "CA_1#FOODS_1",
+  "forecast_date": "2016-05-15",
+  "model_version": "spark_mllib_linear_regression_prior_week_test_replay_515d719",
+  "matched_days": 7,
+  "missing_key_returns_empty": true,
+  "label": "verified_historical_replay"
+}
