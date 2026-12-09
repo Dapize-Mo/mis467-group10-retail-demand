@@ -2,7 +2,7 @@
 
 **Course:** MIS 46700, Big Data and Cloud Computing  
 **Project:** From Retail Demand Data to Better Inventory Decisions  
-**Team listed in current plan:** Oladapo Olaniyan (Dapo) and Alex Okano  
+**Team:** Oladapo Olaniyan (Dapo), Alex Okano, and Sara Khandelwal  
 **Updated:** December 7, 2026
 
 ## Goal and scope
@@ -65,6 +65,7 @@ Do not commit raw M5 files, forecast CSVs, downloaded runtimes, scratch, or cred
 
 1. The verified forecast export and handoff notes are in handoff/ on this branch.
 2. Alex completes Athena analysis/charts in parallel and DynamoDB lookup after forecast handoff.
-3. Complete the final report, architecture diagram, runnable source/SQL/instructions, five-component evidence, cleanup confirmation, contributions, and 10-12 minute team recording.
+3. Sara drafts the 5 Vs, design considerations, charts, business insights and dataset section, and assembles the final report from team sections.
+4. All three complete the final report, architecture diagram, runnable source/SQL/instructions, five-component evidence, cleanup confirmation, contributions, and 10-12 minute recording.
 
 Recording is tentatively planned over Zoom on December 9, with December 11 as a fallback; time is undecided.
