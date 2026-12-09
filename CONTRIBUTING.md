@@ -1,13 +1,13 @@
 # Contributing and code review
 
-`main` is the version we submit. Nothing reaches `main` without a pull request reviewed by at least one other teammate.
+`main` is the version we submit. Every change reaches `main` through a pull request. Dapo (repo owner) reviews each PR against the checklist below; teammates review when available.
 
 ## Workflow
 
 1. Work on your own branch: `alex-athena-dynamodb`, `sara-report-insights`, or a short-lived `feature/...` or `fix/...` branch.
 2. Commit small, focused changes with clear messages. Push your branch.
 3. Open a pull request into `main` and fill in the template.
-4. A teammate reviews it, using the checklist below. The author fixes comments, then the reviewer approves and merges.
+4. The reviewer checks it against the checklist below. The author fixes any comments, then the reviewer merges.
 5. Delete the branch after merging if it is no longer needed.
 
 ## Review checklist

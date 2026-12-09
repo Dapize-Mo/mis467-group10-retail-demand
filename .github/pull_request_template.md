@@ -8,4 +8,4 @@
 - [ ] No raw data, outputs, credentials, account IDs, or personal paths committed
 - [ ] New AWS resources listed with cleanup steps
 - [ ] Docs updated if files, results, or run steps changed
-- [ ] Reviewed by a teammate before merging
+- [ ] Reviewed against the checklist before merging
