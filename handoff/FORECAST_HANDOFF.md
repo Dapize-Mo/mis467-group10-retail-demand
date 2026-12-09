@@ -21,3 +21,11 @@ The validation export contained 168 paired forecasts. Baseline MAE and RMSE were
 5. Limitations: validation performance varied by horizon; historical sales alone do not reveal inventory or stockouts. Explain how Alex's lookup uses the historical forecast example.
 
 Evidence: run the verifier on the handoff CSV and capture the output for the final package. The final report and presentation need the team’s completed component evidence and review.
+
+## Additional verified handoff files for Alex (December 9)
+
+`daily_sales.parquet` contains the curated daily total for each store and department: store_id STRING, dept_id STRING, sales_date DATE, units_sold BIGINT. It covers six series and 1,941 dates each (11,646 unique rows) from 2011-01-29 through 2016-05-22, totaling 9,312,215 units. Spark performed the filter, reshape, calendar join, and aggregation. DuckDB wrote the standalone Parquet because native Spark Parquet writing is unavailable in this Windows setup; Spark read the file back and matched the row count, total, date bounds, and unique keys. The source M5 checksums matched the checkpoint record.
+
+`forecast_latest.jsonl` contains six DynamoDB-ready items, one per store-department series, with seven predictions each. It is derived from the verified `forecast_test.csv`, using the final test issue date, 2016-05-15. This is a historical test replay for the demo, not a current forecast. Compare all returned dates, horizons, and model_units with the corresponding seven CSV rows.
+
+`manifest.csv` records SHA-256, byte size, row count, schema version, run reference, and status for these two files and `forecast_test.csv`. It intentionally omits its own hash. The raw M5 source files, credentials, and AWS account identifiers are not included.
