@@ -1,6 +1,6 @@
 # Run the checkpoint notebook
 
-The [starter notebook](https://github.com/Dapize-Mo/mis467-group10-retail-demand/blob/checkpoint-starter/MIS467_Group10_Checkpoint_Starter.ipynb) is the shared source. Work from the `checkpoint-starter` branch.
+The [starter notebook](MIS467_Group10_Checkpoint_Starter.ipynb) was the shared source for the checkpoint. For the completed checks, run [the verification snapshot](Group10_Checkpoint_Verification_Snapshot.ipynb).
 
 **Colab.** Open the notebook from GitHub in Colab using the private-repository option, or upload a downloaded copy. Run the PySpark setup cell if needed. Save reviewed edits back to the GitHub branch.
 
