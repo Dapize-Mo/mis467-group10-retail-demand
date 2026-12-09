@@ -10,7 +10,7 @@ This README is the team's main status and next-steps page. The project uses M5 d
 | Alex | Curated sales to S3, Glue/Athena tables and queries, DynamoDB forecast lookup and comparison | Remaining; check existing evidence and continue | `alex-athena-dynamodb` |
 | Sara | 5 Vs, design considerations, charts, business insights, and final report assembly | Started; Dapo also requested a dataset-section draft | `sara-report-insights` |
 
-Alex and Sara can work in parallel on their branches. Commit and push progress there; open a pull request when each portion is ready for team review. Their unfinished branches are not merged into `main`.
+Sara joined on December 4, after Dapo and Alex chose the M5 dataset and submitted Checkpoint 1. Alex and Sara can work in parallel on their branches. Commit and push progress there; open a pull request when each portion is ready for team review. Their unfinished branches are not merged into `main`.
 
 ```bash
 git fetch origin

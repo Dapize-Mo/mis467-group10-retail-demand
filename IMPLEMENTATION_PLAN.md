@@ -30,7 +30,7 @@ Proceed in parallel with Athena catalog/table setup, weekday and store-departmen
 
 ### Sara
 
-Sara agreed to the 5 Vs, design considerations, charts, business insights, and final report assembly. Dapo also requested a dataset-section draft. She has started work.
+Sara joined the group on December 4, after the dataset was chosen and Checkpoint 1 was submitted. She agreed to the 5 Vs, design considerations, charts, business insights, and final report assembly. Dapo also requested a dataset-section draft. She has started work.
 
 ## Forecast design and cutoffs
 
@@ -65,7 +65,7 @@ Do not commit raw M5 files, forecast CSVs, downloaded runtimes, scratch, or cred
 
 1. The verified forecast export and handoff notes are in handoff/ on this branch.
 2. Alex completes Athena analysis/charts in parallel and DynamoDB lookup after forecast handoff.
-3. Sara drafts the 5 Vs, design considerations, charts, business insights and dataset section, and assembles the final report from team sections.
+3. Sara completes the 5 Vs, design considerations, charts and business insights, and assembles the final report from team sections. Dapo's request that she also draft the dataset section has not been confirmed.
 4. All three complete the final report, architecture diagram, runnable source/SQL/instructions, five-component evidence, cleanup confirmation, contributions, and 10-12 minute recording.
 
 Recording is tentatively planned over Zoom on December 9, with December 11 as a fallback; time is undecided.
