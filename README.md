@@ -6,25 +6,19 @@ This README is the team's main status and next-steps page. The project uses M5 d
 
 | Person | Work | Status | Branch |
 | --- | --- | --- | --- |
-| Dapo | Spark preparation, forecasting, validation, test, and forecast handoff | Complete; review the combined final report and join the recording | `main` (completed work) |
-| Alex | Curated sales to S3, Glue/Athena tables and queries, DynamoDB forecast lookup and comparison | Remaining; check existing evidence and continue | `alex-athena-dynamodb` |
-| Sara | 5 Vs, design considerations, charts, business insights, and final report assembly | Started; Dapo also requested a dataset-section draft | `sara-report-insights` |
+| Dapo | Spark preparation, forecasting, validation, test, and forecast handoff | Done; review the combined final report and join the recording | `main` |
+| Alex | Curated sales to S3, Glue/Athena table and queries, DynamoDB forecast lookup and comparison | Athena and DynamoDB work pushed; S3 listing, cleanup evidence and cost remain | `alex-athena-dynamodb` |
+| Sara | 5 Vs, design considerations, charts, business insights, and final report assembly | Report sections and charts merged ([PR #2](https://github.com/Dapize-Mo/mis467-group10-retail-demand/pull/2)); final architecture diagram remains | `main` (merged work) |
 
-Sara joined on December 4, after Dapo and Alex chose the M5 dataset and submitted Checkpoint 1. Alex and Sara can work in parallel on their branches. Commit and push progress there; open a pull request when each portion is ready for team review. Their unfinished branches are not merged into `main`.
-
-```bash
-git fetch origin
-git switch alex-athena-dynamodb   # Alex
-# Or: git switch sara-report-insights   # Sara
-```
+Sara joined on December 4, after Dapo and Alex chose the M5 dataset and submitted Checkpoint 1. Alex's work reaches `main` through a reviewed pull request.
 
 ## Project components
 
 - **M5 data and Spark:** pilot and forecasting pipeline completed; see [checkpoint materials](checkpoint/README.md). Raw inputs are local and excluded from Git.
-- **S3 and Athena:** a temporary S3 upload/download was checked at checkpoint. Curated export, catalog and Athena queries remain to be completed and evidenced.
+- **S3 and Athena:** curated data, the Athena table and the count and weekday queries are on `alex-athena-dynamodb`. The S3 listing for evidence remains.
 - **Forecasting:** Spark MLlib and a prior-week baseline were evaluated on 168 validation and 168 held-out test forecasts.
-- **DynamoDB:** load a selected seven-day forecast and compare the lookup with the batch output; work remains.
-- **Report and presentation:** Sara assembles the report using team sections and results. All three review and record over Zoom, tentatively December 9, with December 11 as a fallback; time is undecided.
+- **DynamoDB:** the forecast lookup and its comparison with the batch output are on `alex-athena-dynamodb`.
+- **Report and presentation:** Sara's report sections and charts are in [report/](report/README.md). All three record on Friday, December 11, at class time.
 
 ## Forecast results and handoff
 
@@ -41,9 +35,9 @@ Units are daily sales. Validation improvement varied: model MAE was worse at hor
 
 ## Next steps
 
-1. **Alex:** use `alex-athena-dynamodb` to complete the curated data/Athena workflow, load the handoff forecast into DynamoDB, verify lookup values against the CSV, and record evidence and cleanup.
-2. **Sara:** use `sara-report-insights` for agreed report sections, charts, insights and assembly. Confirm the requested dataset section and integrate team evidence.
-3. **All:** review the architecture diagram, reproducible code and SQL, component evidence, contributions and AWS cleanup; finalize the report and presentation, then review the submission.
+1. **Final architecture diagram:** finish it and add it to the report.
+2. **Alex:** provide the S3 listing, cleanup evidence and AWS cost.
+3. **All:** record the presentation on Friday, December 11, at class time.
 
 The final package calls for a 7–10 page report, architecture diagram, reproducible code/SQL and evidence, and a 10–12 minute recording. Confirm the current course instructions and deadline before submission.
 
