@@ -1,0 +1,29 @@
+---
+config:
+  flowchart:
+    wrappingWidth: 420
+    nodeSpacing: 60
+    rankSpacing: 30
+    padding: 8
+---
+flowchart TB
+    kaggle["Kaggle M5 CSVs"] --> raw[("Amazon S3 raw/")]
+    raw --> spark["PySpark<br/>filter, reshape,<br/>calendar join, aggregate"]
+    spark --> curated[("Curated daily_sales<br/>Parquet in S3<br/>curated/daily_sales/")]
+
+    curated --> glue["AWS Glue Data Catalog<br/>retail_demand.daily_sales"]
+    glue --> athena["Amazon Athena<br/>count + weekday SQL"]
+
+    curated --> mllib["Spark MLlib<br/>linear regression vs<br/>prior-week baseline"]
+    mllib --> csv["Verified forecast_test.csv<br/>verify_forecast_export.py"]
+    csv --> jsonl["forecast_latest.jsonl"]
+    jsonl --> ddb[("Amazon DynamoDB<br/>retail_forecast_lookup<br/>key: store_dept")]
+    ddb --> planner(["Planner lookup"])
+
+    note["All steps shown are completed.<br/>The S3 bucket, Glue table and DynamoDB table<br/>were deleted after the demo."]
+    athena ~~~ note
+
+    classDef done fill:#e6f4ea,stroke:#2e7d32,stroke-width:1.5px,color:#1b1b1b
+    classDef info fill:#fff8e1,stroke:#b28704,stroke-dasharray:4 3,color:#1b1b1b
+    class kaggle,raw,spark,curated,glue,athena,mllib,csv,jsonl,ddb,planner done
+    class note info

@@ -6,6 +6,7 @@
 | `contributions_and_ai_use.md` | Draft contributions and AI-use text for the final submission |
 | `make_charts.py` | Regenerates the three charts from `handoff/forecast_test.csv` |
 | `charts/` | Chart PNGs used in the report |
+| `architecture_final.mmd`, `architecture_final.png` | Final architecture diagram (Mermaid source and render). Re-render: `npx @mermaid-js/mermaid-cli -i report/architecture_final.mmd -o report/architecture_final.png -b white -s 3` |
 
 Regenerate charts from the repo root:
 
