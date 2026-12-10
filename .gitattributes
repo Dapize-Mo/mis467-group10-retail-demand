@@ -1,0 +1,3 @@
+handoff/*.csv -text
+handoff/*.jsonl -text
+handoff/*.parquet binary

@@ -14,3 +14,8 @@ spark-warehouse/
 *.zip
 
 .runtime/
+
+# Deliberate exceptions for verified derived handoff files only
+!handoff/forecast_test.csv
+!handoff/daily_sales.parquet
+!handoff/manifest.csv

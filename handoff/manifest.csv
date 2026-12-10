@@ -1,0 +1,5 @@
+filename,sha256,size_bytes,row_count,schema_version,run_ref,status
+daily_sales.parquet,6d25bfdca72eb291fab3817b608ffcd991b849239d4b1381a6a6eafe00a07707,62331,11646,daily_sales.v1,M5 source checksums verified; Spark aggregate with DuckDB Parquet write and Spark read-back; 4b4a47c44c38 + d12b5914ef03,verified
+forecast_latest.jsonl,6685c640781390009f7a82d302a0684e82ddedcd6f1968bd07d1750654caa9e8,4408,6,forecast_latest.v1,Derived from verified forecast_test.csv SHA-256 246f934fa71d3a1febed886e1b23817176e9350933fb37c8555a88c51b5108e8; test issue 2016-05-15; verifier passed,verified_historical_replay
+forecast_test.csv,246f934fa71d3a1febed886e1b23817176e9350933fb37c8555a88c51b5108e8,11547,168,forecast_test.v1,Held-out test export; verify_forecast_export.py --split test; commit 515d719,verified
+
