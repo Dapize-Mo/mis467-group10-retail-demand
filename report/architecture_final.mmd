@@ -1,29 +1,47 @@
 ---
 config:
+  themeVariables:
+    fontSize: 26px
   flowchart:
-    wrappingWidth: 420
-    nodeSpacing: 60
-    rankSpacing: 30
+    wrappingWidth: 300
+    nodeSpacing: 24
+    rankSpacing: 22
     padding: 8
 ---
-flowchart TB
-    kaggle["Kaggle M5 CSVs"] --> raw[("Amazon S3 raw/")]
-    raw --> spark["PySpark<br/>filter, reshape,<br/>calendar join, aggregate"]
-    spark --> curated[("Curated daily_sales<br/>Parquet in S3<br/>curated/daily_sales/")]
+flowchart LR
+    subgraph local["Local"]
+        kaggle["Kaggle<br/>M5 CSVs"] --> data["Local<br/>data/raw/"]
+        data --> spark["PySpark<br/>filter, reshape,<br/>calendar join,<br/>aggregate"]
+        spark --> duck["DuckDB writes<br/>Parquet;<br/>Spark reads it<br/>back to verify"]
+        data --> mllib["Spark MLlib<br/>forecast_model.py<br/>builds features;<br/>linear regression<br/>vs prior-week<br/>baseline"]
+        mllib --> csv["forecast_test.csv<br/>checked by<br/>verify_forecast_<br/>export.py"]
+        csv --> jsonl["forecast_<br/>latest.jsonl"]
+    end
 
-    curated --> glue["AWS Glue Data Catalog<br/>retail_demand.daily_sales"]
-    glue --> athena["Amazon Athena<br/>count + weekday SQL"]
+    subgraph aws["AWS us-east-1"]
+        raw["checkpoint only:<br/>S3 raw/ upload +<br/>checksum<br/>round trip"]
+        curated[("Upload to<br/>S3 curated/<br/>daily_sales/")]
+        glue["Glue table<br/>retail_demand.<br/>daily_sales"]
+        athena["Athena<br/>count +<br/>weekday SQL"]
+        ddb[("DynamoDB<br/>retail_forecast_<br/>lookup<br/>key: store_dept")]
+        planner(["Planner<br/>lookup"])
+        curated --> glue --> athena
+        ddb --> planner
+    end
 
-    curated --> mllib["Spark MLlib<br/>linear regression vs<br/>prior-week baseline"]
-    mllib --> csv["Verified forecast_test.csv<br/>verify_forecast_export.py"]
-    csv --> jsonl["forecast_latest.jsonl"]
-    jsonl --> ddb[("Amazon DynamoDB<br/>retail_forecast_lookup<br/>key: store_dept")]
-    ddb --> planner(["Planner lookup"])
+    data -.-> raw
+    duck --> curated
+    jsonl --> ddb
 
-    note["All steps shown are completed.<br/>The S3 bucket, Glue table and DynamoDB table<br/>were deleted after the demo."]
-    athena ~~~ note
+    note["AWS resources<br/>removed after<br/>the demo (cleanup<br/>evidence pending<br/>from Alex)."]
 
-    classDef done fill:#e6f4ea,stroke:#2e7d32,stroke-width:1.5px,color:#1b1b1b
-    classDef info fill:#fff8e1,stroke:#b28704,stroke-dasharray:4 3,color:#1b1b1b
-    class kaggle,raw,spark,curated,glue,athena,mllib,csv,jsonl,ddb,planner done
+    classDef localStep fill:#eef2f7,stroke:#44546a,stroke-width:1.5px,color:#111
+    classDef awsStep fill:#fff1dc,stroke:#c26a00,stroke-width:1.5px,color:#111
+    classDef side fill:#ffffff,stroke:#c26a00,stroke-dasharray:6 4,color:#111
+    classDef info fill:#ffffff,stroke:#777,stroke-dasharray:4 3,color:#111
+    class kaggle,data,spark,duck,mllib,csv,jsonl localStep
+    class curated,glue,athena,ddb,planner awsStep
+    class raw side
     class note info
+    style local fill:#fafbfd,stroke:#44546a,stroke-width:2px
+    style aws fill:#fffaf2,stroke:#c26a00,stroke-width:2px
