@@ -1,0 +1,47 @@
+---
+config:
+  themeVariables:
+    fontSize: 26px
+  flowchart:
+    wrappingWidth: 300
+    nodeSpacing: 24
+    rankSpacing: 22
+    padding: 8
+---
+flowchart LR
+    subgraph local["Local"]
+        kaggle["Kaggle<br/>M5 CSVs"] --> data["Local<br/>data/raw/"]
+        data --> spark["PySpark<br/>filter, reshape,<br/>calendar join,<br/>aggregate"]
+        spark --> duck["DuckDB writes<br/>Parquet;<br/>Spark reads it<br/>back to verify"]
+        data --> mllib["Spark MLlib<br/>forecast_model.py<br/>builds features;<br/>linear regression<br/>vs prior-week<br/>baseline"]
+        mllib --> csv["forecast_test.csv<br/>checked by<br/>verify_forecast_<br/>export.py"]
+        csv --> jsonl["forecast_<br/>latest.jsonl"]
+    end
+
+    subgraph aws["AWS us-east-1"]
+        raw["checkpoint only:<br/>S3 raw/ upload +<br/>checksum<br/>round trip"]
+        curated[("Upload to<br/>S3 curated/<br/>daily_sales/")]
+        glue["Glue table<br/>retail_demand.<br/>daily_sales"]
+        athena["Athena<br/>count +<br/>weekday SQL"]
+        ddb[("DynamoDB<br/>retail_forecast_<br/>lookup<br/>key: store_dept")]
+        planner(["Planner<br/>lookup"])
+        curated --> glue --> athena
+        ddb --> planner
+    end
+
+    data -.-> raw
+    duck --> curated
+    jsonl --> ddb
+
+    note["AWS resources<br/>removed after<br/>the demo (cleanup<br/>evidence pending<br/>from Alex)."]
+
+    classDef localStep fill:#eef2f7,stroke:#44546a,stroke-width:1.5px,color:#111
+    classDef awsStep fill:#fff1dc,stroke:#c26a00,stroke-width:1.5px,color:#111
+    classDef side fill:#ffffff,stroke:#c26a00,stroke-dasharray:6 4,color:#111
+    classDef info fill:#ffffff,stroke:#777,stroke-dasharray:4 3,color:#111
+    class kaggle,data,spark,duck,mllib,csv,jsonl localStep
+    class curated,glue,athena,ddb,planner awsStep
+    class raw side
+    class note info
+    style local fill:#fafbfd,stroke:#44546a,stroke-width:2px
+    style aws fill:#fffaf2,stroke:#c26a00,stroke-width:2px
