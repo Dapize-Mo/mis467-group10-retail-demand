@@ -8,6 +8,8 @@ data/
 outputs/
 spark-warehouse/
 *.csv
+# Deliberate exception: verified derived forecasts shared for the DynamoDB handoff
+!handoff/forecast_test.csv
 *.parquet
 *.zip
 
