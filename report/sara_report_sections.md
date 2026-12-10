@@ -48,7 +48,7 @@ These findings come from Oladapo's verified held-out test export (`handoff/forec
 
 **Insight 2: FOODS_3 carries the volume, so it deserves the first check.** FOODS_3 averaged about 1,986 units per day across the two stores, versus 449 for FOODS_2 and 300 for FOODS_1. Its absolute errors are also the largest (about 170 units per day for the model), though that is small relative to its volume (roughly 7% error at CA_1 and 11% at TX_1). FOODS_1 has smaller absolute errors but larger percentage errors (about 19% at CA_1 and 26% at TX_1), so forecasts for this smaller department are the least reliable in relative terms.
 
-**Insight 3: The model helps in some series and hurts in others.** The model beat the baseline in three of six series: CA_1 FOODS_2 (61 vs 71 MAE), TX_1 FOODS_2 (57 vs 83) and TX_1 FOODS_3 (171 vs 207). It was worse for CA_1 FOODS_1 (64 vs 43) and TX_1 FOODS_1 (66 vs 51), and about even for CA_1 FOODS_3 (170 vs 168). The prior-week baseline is hard to beat for the smaller FOODS_1 series. A practical system could pick the better method per series after more validation.
+**Insight 3: The model helps in some series and hurts in others.** The model beat the baseline in three of six series: CA_1 FOODS_2 (61 vs 71 MAE), TX_1 FOODS_2 (57 vs 83) and TX_1 FOODS_3 (171 vs 207). It was worse for CA_1 FOODS_1 (64 vs 42) and TX_1 FOODS_1 (66 vs 51), and about even for CA_1 FOODS_3 (170 vs 168). The prior-week baseline is hard to beat for the smaller FOODS_1 series. A practical system could pick the better method per series after more validation.
 
 ![Forecast error by horizon](charts/chart3_error_by_horizon.png)
 
