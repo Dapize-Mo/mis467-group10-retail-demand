@@ -7,18 +7,18 @@ This README is the team's main status and next-steps page. The project uses M5 d
 | Person | Work | Status | Branch |
 | --- | --- | --- | --- |
 | Dapo | Spark preparation, forecasting, validation, test, and forecast handoff | Done; review the combined final report and join the recording | `main` |
-| Alex | Curated sales to S3, Glue/Athena table and queries, DynamoDB forecast lookup and comparison | Athena and DynamoDB work pushed; S3 listing, cleanup evidence and cost remain | `alex-athena-dynamodb` |
-| Sara | 5 Vs, design considerations, charts, business insights, and final report assembly | Report sections and charts merged ([PR #2](https://github.com/Dapize-Mo/mis467-group10-retail-demand/pull/2)); final architecture diagram remains | `main` (merged work) |
+| Alex | Curated sales to S3, Glue/Athena table and queries, DynamoDB forecast lookup and comparison | Done and merged ([PR #4](https://github.com/Dapize-Mo/mis467-group10-retail-demand/pull/4)); cleanup output and AWS cost still to add to the report | `main` |
+| Sara | 5 Vs, design considerations, charts, business insights, and final report assembly | Done and merged ([PR #2](https://github.com/Dapize-Mo/mis467-group10-retail-demand/pull/2)); final review of the assembled report | `main` |
 
-Sara joined on December 4, after Dapo and Alex chose the M5 dataset and submitted Checkpoint 1. Alex's work reaches `main` through a reviewed pull request.
+Sara joined on December 4, after Dapo and Alex chose the M5 dataset and submitted Checkpoint 1. All work is merged into `main`.
 
 ## Project components
 
 - **M5 data and Spark:** pilot and forecasting pipeline completed; see [checkpoint materials](checkpoint/README.md). Raw inputs are local and excluded from Git.
-- **S3 and Athena:** curated data, the Athena table and the count and weekday queries are on `alex-athena-dynamodb`. The S3 listing for evidence remains.
+- **S3 and Athena:** curated daily sales in S3, the Glue table `retail_demand.daily_sales`, and the count and weekday queries in [sql/athena_queries.sql](sql/athena_queries.sql), with run notes in [evidence/](evidence/weekday_query_info.txt). AWS resources were deleted after the demo.
 - **Forecasting:** Spark MLlib and a prior-week baseline were evaluated on 168 validation and 168 held-out test forecasts.
-- **DynamoDB:** the forecast lookup and its comparison with the batch output are on `alex-athena-dynamodb`.
-- **Report and presentation:** Sara's report sections and charts are in [report/](report/README.md). All three record on Friday, December 11, at class time.
+- **DynamoDB:** [dynamodb_lookup.py](dynamodb_lookup.py) loads [handoff/forecast_latest.jsonl](handoff/forecast_latest.jsonl) and checks the lookup against the source ([evidence/lookup_check.json](evidence/lookup_check.json)).
+- **Report and presentation:** report materials, charts and the [final architecture diagram](report/architecture_final.png) are in [report/](report/README.md). The [presentation script](report/PRESENTATION_SCRIPT.md) covers who says what. All three record on Friday, December 11, at class time.
 
 ## Forecast results and handoff
 
@@ -35,9 +35,9 @@ Units are daily sales. Validation improvement varied: model MAE was worse at hor
 
 ## Next steps
 
-1. **Final architecture diagram:** finish it and add it to the report.
-2. **Alex:** provide the S3 listing, cleanup evidence and AWS cost.
-3. **All:** record the presentation on Friday, December 11, at class time.
+1. **Alex:** add the empty S3/DynamoDB listing (cleanup) and the December AWS total to the report.
+2. **All:** record the presentation on Friday, December 11, at class time using the [presentation script](report/PRESENTATION_SCRIPT.md).
+3. **Submit** the report PDF, the recording and this repository link on Brightspace by December 11, 11:59 p.m. Eastern.
 
 The final package calls for a 7–10 page report, architecture diagram, reproducible code/SQL and evidence, and a 10–12 minute recording. Confirm the current course instructions and deadline before submission.
 
@@ -48,6 +48,8 @@ The final package calls for a 7–10 page report, architecture diagram, reproduc
 | `forecast_model.py` | Spark preparation, features, MLlib training and forecast export |
 | `verify_forecast_export.py` | Independent check of a forecast export and its MAE/RMSE |
 | `handoff/` | Verified test forecasts and notes for the DynamoDB lookup and report |
+| `sql/`, `dynamodb_lookup.py`, `evidence/` | Athena SQL, DynamoDB load and lookup, and AWS run evidence |
+| `report/` | Report sections, charts, final architecture diagram and presentation script |
 | `checkpoint/` | Submitted Checkpoint 1 materials and architecture diagram |
 | `IMPLEMENTATION_PLAN.md`, `FORECAST_VALIDATION.md` | Model design, cutoffs and run steps |
 | `DATA_GOVERNANCE.md` | Data source, storage, security, cost and cleanup rules |
