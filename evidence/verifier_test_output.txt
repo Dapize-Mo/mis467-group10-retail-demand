@@ -1,0 +1,4 @@
+> python verify_forecast_export.py handoff/forecast_test.csv --split test
+test: 168 paired forecasts
+Prior-week baseline: MAE 103.68 units, RMSE 156.36 units
+Spark MLlib: MAE 98.16 units, RMSE 148.48 units

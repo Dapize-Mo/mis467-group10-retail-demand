@@ -1,25 +1,27 @@
 # Group 10 presentation script (10–12 minutes)
 
-**Recording:** Friday, December 11, at class time, over Zoom. All three speak. Record in Zoom with screen share on (Zoom → Record → Record to this computer or the cloud).
+**Recording:** Friday, December 11, 3:30 PM Eastern, over Zoom. All three speak. Dapo shares **only the slides window** (Zoom → Share Screen → pick the PowerPoint window, not the whole screen) and records to the cloud with active speaker on, so everyone's camera shows. Each speaker talks over their own slides; nobody switches windows.
 
 Each person covers the part they built. Read naturally; you don't need to say it word for word. Times are targets.
 
-| Part | Speaker | Time | On screen |
+| Part | Speaker | Time | Slides |
 | --- | --- | --- | --- |
-| 1. Problem, data, 5 Vs | Sara | 0:00–2:00 | Report sections 1–3 |
-| 2. Architecture | Dapo | 2:00–3:00 | `report/architecture_final.png` |
-| 3. Spark and the forecast model | Dapo | 3:00–6:00 | `forecast_model.py`, verifier run, Figure 4 |
-| 4. S3, Athena and DynamoDB | Alex | 6:00–8:45 | `sql/athena_queries.sql`, `evidence/`, `dynamodb_lookup.py` |
-| 5. Insights and recommendations | Sara | 8:45–10:45 | Figures 2 and 3, Section 7 |
-| 6. Limits and close | Dapo | 10:45–11:30 | Section 9 |
+| 1. Problem, data, 5 Vs | Sara | 0:00–2:00 | 1–3 |
+| 2. Architecture | Dapo | 2:00–3:00 | 4 |
+| 3. Spark and the forecast model | Dapo | 3:00–6:00 | 5 (results table, error-by-horizon chart, verifier output) |
+| 4. S3, Athena and DynamoDB | Alex | 6:00–8:45 | 6 |
+| 5. Insights and recommendations | Sara | 8:45–10:45 | 7–8 |
+| 6. Limits and close | Dapo | 10:45–11:30 | 9 |
+
+Slides: `Group10_Presentation.pptx` in the team OneDrive folder (MIS 467 Group 10 / Final Submission). Each speaker's lines are in the speaker notes.
 
 ## Do we need a live demo?
 
-No live AWS demo is needed, and it isn't possible: the S3 bucket, Glue table and DynamoDB table were deleted after the evidence was captured to avoid charges. The assignment asks us to *demonstrate the key technical components* in a recorded video, so we show real artifacts on screen:
+No live AWS demo is needed, and it isn't possible: the S3 bucket, Glue table and DynamoDB table were deleted after the evidence was captured to avoid charges. The assignment asks us to *demonstrate the key technical components* in a recorded video. We do that with real outputs on the slides, so the recording stays on one window:
 
-- **Dapo:** runs the verifier live (`python verify_forecast_export.py handoff/forecast_test.csv --split test`). It needs no raw data or AWS and prints the test MAE/RMSE in a few seconds. Also shows `outputs/logs/heldout-run.log` from the actual Spark run.
-- **Alex:** shows the SQL, the Athena query notes (query ID, rows, data scanned), `dynamodb_lookup.py` and `evidence/lookup_check.json`, plus any console screenshots he has. Say plainly that the resources were deleted after the demo.
-- **Sara:** shows the charts. Optionally runs `python report/make_charts.py` to show they regenerate from the test file.
+- **Dapo (slide 5):** the verifier's real terminal output (`evidence/verifier_test_output.txt` and `.png`, from `python verify_forecast_export.py handoff/forecast_test.csv --split test`). It checks all 168 test forecasts and recalculates MAE/RMSE.
+- **Alex (slide 6):** the Athena count and weekday query results and the DynamoDB lookup check, with the repo files listed (`sql/athena_queries.sql`, `evidence/`, `dynamodb_lookup.py`). Console screenshots go on slide 6 if he has them. Say plainly that the resources were deleted after the demo.
+- **Sara (slides 7–8):** the weekday-demand and error-by-series charts, generated from the test file by `report/make_charts.py`.
 
 Say "historical test forecasts" rather than "current forecasts" every time.
 
@@ -39,7 +41,7 @@ Say "historical test forecasts" rather than "current forecasts" every time.
 
 ## 2. Dapo: architecture (about 1:00)
 
-*Show `report/architecture_final.png`.*
+*Slide 4.*
 
 > Here's the system as we actually built it. Grey boxes ran locally; orange boxes ran in AWS us-east-1.
 >
@@ -51,7 +53,7 @@ Say "historical test forecasts" rather than "current forecasts" every time.
 
 ## 3. Dapo: Spark and the forecast model (about 3:00)
 
-*Show `forecast_model.py` briefly, then the terminal.*
+*Slide 5.*
 
 > The model predicts daily units for each of the six series, one to seven days ahead. Features are recent sales lags, rolling averages, calendar fields for the target day, the store and department, and last week's sales for the same weekday.
 >
@@ -61,11 +63,11 @@ Say "historical test forecasts" rather than "current forecasts" every time.
 >
 > Our first model was actually worse than the baseline, with validation MAE 134 versus 91. Adding last week's sales as a feature fixed most of that and brought it to 84.
 
-*Run:* `python verify_forecast_export.py handoff/forecast_test.csv --split test`
+*Point to the terminal output under the chart.*
 
-> This is our independent verifier. It checks that all 168 forecasts are present, with no duplicates or bad dates, and recalculates the error itself. On the held-out test, the baseline MAE is 103.68 and our MLlib model is 98.16. That's 5.3% lower, and RMSE is 5% lower.
+> This is our independent verifier, run on the exported forecasts. It checks that all 168 forecasts are present, with no duplicates or bad dates, and recalculates the error itself. On the held-out test, the baseline MAE is 103.68 and our MLlib model is 98.16. That's 5.3% lower, and RMSE is 5% lower.
 
-*Show Figure 4 (error by horizon).*
+*Point to the error-by-horizon chart.*
 
 > It's a modest gain, and it isn't everywhere. The model beat the baseline on 80 of the 168 individual forecasts. By horizon, it's better early in the week but worse at days five and six, which are Friday and Saturday. Both methods struggle most on Sunday, the busiest day. So we treat it as an aid for planners, not a replacement.
 >
@@ -73,29 +75,25 @@ Say "historical test forecasts" rather than "current forecasts" every time.
 
 ## 4. Alex: S3, Athena and DynamoDB (about 2:45)
 
-*Show `report/architecture_final.png` (orange side), then the files.*
+*Slide 6.*
 
 > I handled the AWS side in us-east-1. I set up access with an IAM user instead of the root account, and a $1 monthly cost budget.
 >
 > For **S3**, I created a bucket, uploaded the verified forecast file to the curated area, and confirmed it in the listing. Then I stored the curated daily-sales Parquet under `curated/daily_sales/`. Before using any handoff files, I checked their SHA-256 hashes against the manifest, and they matched.
 
-*Show `sql/athena_queries.sql`.*
-
-> For **Glue and Athena**, I created a database and one external table, `retail_demand.daily_sales`, on top of that Parquet. The count query returned 11,646 rows and 9,312,215 units, which exactly matches the handoff. Then this weekday query groups sales by store, department and weekday. It returned 42 rows, six series times seven days, and scanned about 56 KB, so it cost essentially nothing.
+> For **Glue and Athena**, I created a database and one external table, `retail_demand.daily_sales`, on top of that Parquet. The count query returned 11,646 rows and 9,312,215 units, which exactly matches the handoff. Then the weekday query groups sales by store, department and weekday. It returned 42 rows, six series times seven days, and scanned about 56 KB, so it cost essentially nothing.
 >
 > The finding: Saturday and Sunday are the two busiest days in every one of the six series, 21 to 50% above Monday to Thursday.
 
-*Show `dynamodb_lookup.py`, then `evidence/lookup_check.json`.*
-
-> For **DynamoDB**, I made an on-demand table, `retail_forecast_lookup`, keyed by store and department, like `CA_1#FOODS_1`. Each item holds the seven-day forecast, the issue date and the model version. This script loads the six items, then looks one up and compares every day against the source. All seven days matched, and a key that doesn't exist correctly returns nothing. These are historical test forecasts from May 15, 2016, not live predictions.
+> For **DynamoDB**, I made an on-demand table, `retail_forecast_lookup`, keyed by store and department, like `CA_1#FOODS_1`. Each item holds the seven-day forecast, the issue date and the model version. The lookup script loads the six items, then looks one up and compares every day against the source. All seven days matched, and a key that doesn't exist correctly returns nothing. These are historical test forecasts from May 15, 2016, not live predictions.
 >
 > After capturing the evidence, I deleted the bucket, the Glue table and database, and the DynamoDB table so nothing keeps running or billing.
 >
-> Sara will tie the results back to the business.
+> The SQL, the evidence and the lookup script are all in our GitHub repo, listed at the bottom of the slide. Sara will tie the results back to the business.
 
 ## 5. Sara: insights and recommendations (about 2:00)
 
-*Show Figure 3 (weekday demand), then Figure 2 (error by series).*
+*Slide 7, then slide 8 for the recommendations.*
 
 > Here's what this means for a planner.
 >
@@ -121,8 +119,8 @@ Say "historical test forecasts" rather than "current forecasts" every time.
 
 ## Before recording checklist
 
-- [ ] Dapo: terminal open in the repo folder; verifier command ready; `report/architecture_final.png` and the charts open.
-- [ ] Alex: `sql/athena_queries.sql`, `evidence/weekday_query_info.txt`, `evidence/lookup_check.json` and `dynamodb_lookup.py` open; console screenshots ready if you have them.
-- [ ] Sara: report open at Sections 6–7 with Figures 2 and 3.
-- [ ] No AWS keys, account IDs or personal file paths visible on screen.
+- [ ] Dapo: `Group10_Presentation.pptx` open; share only the PowerPoint window; start cloud recording with active speaker on.
+- [ ] Everyone: camera on; speaker notes or this script open on your own screen to read from.
+- [ ] Alex: send console screenshots (cleanup listing, Billing) before the call if you have them, so they can go on slide 6.
+- [ ] Nothing besides the slides is shared, so no AWS keys, account IDs or file paths can show.
 - [ ] Check the length after recording: it must be 10–12 minutes.
