@@ -51,8 +51,8 @@ $env:PATH = "$env:JAVA_HOME/bin;$env:PATH"
 $sparkScratch = Join-Path $repo '.runtime/spark-local'
 New-Item -ItemType Directory -Force -Path $sparkScratch | Out-Null
 $env:TEMP = $sparkScratch; $env:TMP = $sparkScratch; $env:SPARK_LOCAL_DIRS = $sparkScratch
-& 'C:/Users/dolan/Code/school/Fall-2026/MIS-46700/.venv/Scripts/python.exe' .\forecast_model.py --sales .\data\raw\sales_train_evaluation.csv --calendar .\data\raw\calendar.csv --output-dir .\outputs\forecast
-& 'C:/Users/dolan/Code/school/Fall-2026/MIS-46700/.venv/Scripts/python.exe' .\verify_forecast_export.py .\outputs\forecast\validation.csv --split validation
+python .\forecast_model.py --sales .\data\raw\sales_train_evaluation.csv --calendar .\data\raw\calendar.csv --output-dir .\outputs\forecast
+python .\verify_forecast_export.py .\outputs\forecast\validation.csv --split validation
 ```
 
 Once the validation model/features are frozen, run with `--include-test` and verify `outputs/forecast/test.csv` with `--split test`. Do not use test results to tune.
